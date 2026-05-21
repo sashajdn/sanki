@@ -34,6 +34,7 @@ func configPath() (string, error) {
 
 func Load() (*Config, error) {
 	cfg := DefaultConfig()
+	defer applyEnvOverrides(cfg)
 
 	path, err := configPath()
 	if err != nil {
@@ -60,6 +61,18 @@ func Load() (*Config, error) {
 	}
 
 	return cfg, nil
+}
+
+// applyEnvOverrides lets tests (and power users) override config values
+// without writing to ~/.config. SANKI_ANKI_CONNECT_URL is the only one
+// for now; add more here as needed.
+func applyEnvOverrides(cfg *Config) {
+	if urlOverride := os.Getenv("SANKI_ANKI_CONNECT_URL"); urlOverride != "" {
+		cfg.AnkiConnectURL = urlOverride
+	}
+	if deckOverride := os.Getenv("SANKI_DEFAULT_DECK"); deckOverride != "" {
+		cfg.DefaultDeck = deckOverride
+	}
 }
 
 func (c *Config) Save() error {
