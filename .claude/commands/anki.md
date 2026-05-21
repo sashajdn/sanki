@@ -36,7 +36,27 @@ Add this card? (Deck: [deck-name])
 - Otherwise, use the default deck "llm-generated"
 - If user wants a different deck, ask which one
 
-### 5. Create the Card
+### 5. Verify Deck Exists
+
+Before adding a card, check if the deck exists:
+
+```bash
+sanki decks | grep -q "^DECK_NAME$"
+```
+
+If the deck doesn't exist, ask the user for permission to create it:
+
+```
+Deck "DECK_NAME" doesn't exist. Create it?
+```
+
+If approved, create the deck:
+
+```bash
+sanki create-deck "DECK_NAME"
+```
+
+### 6. Create the Card
 
 For approved cards, run:
 
@@ -50,7 +70,7 @@ For cards with multi-line content or special characters, use JSON mode:
 echo '{"front": "FRONT_TEXT", "back": "BACK_TEXT", "tags": []}' | sanki add --deck "DECK_NAME" --json
 ```
 
-### 6. Confirm Creation
+### 7. Confirm Creation
 
 Report success or any errors to the user.
 
